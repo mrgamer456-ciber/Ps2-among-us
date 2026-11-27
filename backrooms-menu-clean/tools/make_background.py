@@ -1,16 +1,16 @@
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parents[1]
-source = root / "assets/main.tga"
-out = root / "src/background.h"
+source = root.parent / "DATA" / "menu_bg.bmp"
+out = root / "src" / "background.h"
 
-if not source.exists():
-    raise SystemExit("assets/main.tga missing")
+if not source.is_file():
+    raise SystemExit(f"Missing background image: {source}")
 
+# Convert the supplied BMP to the PS2 menu's 512x512 CT32 texture.
 im = Image.open(source).convert("RGB")
-if im.size != (512, 512):
-    raise SystemExit(f"Expected original 512x512 TGA, got {im.width}x{im.height}")
+im = ImageOps.fit(im, (512, 512), method=Image.Resampling.LANCZOS)
 
 pixels = []
 for y in range(512):
@@ -26,4 +26,4 @@ out.write_text(
     + ",\n".join(rows)
     + "\n};\n"
 )
-print("Generated original 512x512 menu texture for direct C++ loading")
+print(f"Generated PS2 menu background from {source}")
