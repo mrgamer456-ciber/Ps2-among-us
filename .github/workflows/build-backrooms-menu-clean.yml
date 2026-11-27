@@ -1,9 +1,10 @@
-name: Build Backrooms Full Menu V11 (single ELF)
+name: Build Backrooms PS2 Menu V12
 
 on:
   push:
     paths:
-      - "backrooms-menu-clean/**"\n      - "DATA/**"
+      - "backrooms-menu-clean/**"
+      - "DATA/**"
       - ".github/workflows/build-backrooms-menu-clean.yml"
   workflow_dispatch:
 
@@ -11,7 +12,6 @@ jobs:
   build-menu:
     runs-on: ubuntu-latest
     steps:
-      # Checkout runs on the host runner, where Git is available.
       - uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -33,7 +33,7 @@ jobs:
               echo "$TZ" > /etc/timezone
               dpkg-reconfigure -f noninteractive tzdata
               export PS2DEV="${PS2DEV:-/usr/local/ps2dev}"
-              TAMTYPES="$(find "$PS2DEV" -path '*/common/include/tamtypes.h' -print -quit)"
+              TAMTYPES="$(find "$PS2DEV" -path '"'"'*/common/include/tamtypes.h'"'"' -print -quit)"
               if [ -z "$TAMTYPES" ]; then
                 echo "ERRO: tamtypes.h nao encontrado dentro de $PS2DEV"
                 find "$PS2DEV" -maxdepth 4 -type d | head -80
@@ -44,8 +44,8 @@ jobs:
               echo "PS2SDK=$PS2SDK"
               git config --global --add safe.directory /work
               export PATH="$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin:$PATH"
-              mkdir -p backrooms-menu-clean/assets
-              cp tyrarooms/assets/menu/main.tga backrooms-menu-clean/assets/main.tga
+              test -s DATA/menu_bg.bmp
+              test -s DATA/Main.wav
               python3 backrooms-menu-clean/tools/make_background.py
               cmake -S backrooms-menu-clean -B backrooms-menu-clean/build \
                 -DCMAKE_C_COMPILER=mips64r5900el-ps2-elf-gcc \
@@ -53,10 +53,9 @@ jobs:
                 -DCMAKE_ASM_COMPILER=mips64r5900el-ps2-elf-gcc
               cmake --build backrooms-menu-clean/build --parallel 2
               test -s "$PS2SDK/iop/irx/audsrv.irx"
-              test -s "tyrarooms/assets/menu/Main Menu -Credits Track.wav"
               mkdir -p backrooms-menu-clean/assets
-              cp "tyrarooms/assets/menu/Main Menu -Credits Track.wav" "backrooms-menu-clean/assets/Main Menu -Credits Track.wav"
-              test -s "backrooms-menu-clean/assets/Main Menu -Credits Track.wav"
+              cp DATA/Main.wav backrooms-menu-clean/assets/Main.wav
+              test -s backrooms-menu-clean/assets/Main.wav
               test -s backrooms-menu-clean/build/backrooms-menu-clean-v2.elf
               test -s backrooms-menu-clean/build/backrooms-background-test-v3.elf
               test -s backrooms-menu-clean/build/backrooms-test01-clear-v5.elf
@@ -72,12 +71,12 @@ jobs:
               test -s backrooms-menu-clean/build/backrooms-test05-background-linear-v6.elf
               test -s backrooms-menu-clean/build/backrooms-test06-full-menu-v6.elf
               test -s backrooms-menu-clean/build/backrooms-full-menu-v11.elf
-              python3 backrooms-menu-clean/tools/pack_single_elf.py --elf backrooms-menu-clean/build/backrooms-full-menu-v11.elf --wav backrooms-menu-clean/assets/Main.wav --irx "$PS2SDK/iop/irx/audsrv.irx" --output backrooms-menu-clean/build/dist/backrooms-full-menu-v11.elf
-              test -s backrooms-menu-clean/build/dist/backrooms-full-menu-v11.elf
+              python3 backrooms-menu-clean/tools/pack_single_elf.py --elf backrooms-menu-clean/build/backrooms-full-menu-v11.elf --wav backrooms-menu-clean/assets/Main.wav --irx "$PS2SDK/iop/irx/audsrv.irx" --output backrooms-menu-clean/build/dist/backrooms-full-menu-v12.elf
+              test -s backrooms-menu-clean/build/dist/backrooms-full-menu-v12.elf
               test -s backrooms-menu-clean/build/backrooms-launcher-probe-v1.elf
             '
       - uses: actions/upload-artifact@v4
         with:
-          name: Backrooms-PS2-Menu-v11
-          path: backrooms-menu-clean/build/dist/backrooms-full-menu-v11.elf
+          name: Backrooms-PS2-Menu-v12
+          path: backrooms-menu-clean/build/dist/backrooms-full-menu-v12.elf
           if-no-files-found: error
