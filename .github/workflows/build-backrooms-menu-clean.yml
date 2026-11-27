@@ -3,7 +3,7 @@ name: Build Backrooms Full Menu V11 (single ELF)
 on:
   push:
     paths:
-      - "backrooms-menu-clean/**"
+      - "backrooms-menu-clean/**"\n      - "DATA/**"
       - ".github/workflows/build-backrooms-menu-clean.yml"
   workflow_dispatch:
 
@@ -72,7 +72,7 @@ jobs:
               test -s backrooms-menu-clean/build/backrooms-test05-background-linear-v6.elf
               test -s backrooms-menu-clean/build/backrooms-test06-full-menu-v6.elf
               test -s backrooms-menu-clean/build/backrooms-full-menu-v11.elf
-              python3 backrooms-menu-clean/tools/pack_single_elf.py --elf backrooms-menu-clean/build/backrooms-full-menu-v11.elf --wav "backrooms-menu-clean/assets/Main Menu -Credits Track.wav" --irx "$PS2SDK/iop/irx/audsrv.irx" --output backrooms-menu-clean/build/dist/backrooms-full-menu-v11.elf
+              python3 backrooms-menu-clean/tools/pack_single_elf.py --elf backrooms-menu-clean/build/backrooms-full-menu-v11.elf --wav backrooms-menu-clean/assets/Main.wav --irx "$PS2SDK/iop/irx/audsrv.irx" --output backrooms-menu-clean/build/dist/backrooms-full-menu-v11.elf
               test -s backrooms-menu-clean/build/dist/backrooms-full-menu-v11.elf
               test -s backrooms-menu-clean/build/backrooms-launcher-probe-v1.elf
             '
