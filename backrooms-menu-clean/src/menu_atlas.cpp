@@ -205,11 +205,14 @@ int main(int argc,char **argv) {
      }
      centered("D PAD MOVE  X SELECT",405,1,GS_SETREG_RGBAQ(245,230,200,0x80,0));
    } else if(page==1) {
-     centered("MENU BASE PRONTO",190,3,GS_SETREG_RGBAQ(255,230,180,0x80,0));
+     centered("FASE 0",165,4,GS_SETREG_RGBAQ(255,230,180,0x80,0));
+     centered("EM DESENVOLVIMENTO",235,2,GS_SETREG_RGBAQ(230,220,195,0x80,0));
      centered("O VOLTAR",390,2,GS_SETREG_RGBAQ(245,230,200,0x80,0));
    } else if(page==2) {
-     centered("OPCOES",170,4,GS_SETREG_RGBAQ(255,230,180,0x80,0));
-     centered("AINDA NAO CONFIGURADAS",240,2,GS_SETREG_RGBAQ(230,220,195,0x80,0));
+     centered("OPCOES",135,4,GS_SETREG_RGBAQ(255,230,180,0x80,0));
+     centered("D PAD NAVEGAR",220,2,GS_SETREG_RGBAQ(230,220,195,0x80,0));
+     centered("X CONFIRMAR",260,2,GS_SETREG_RGBAQ(230,220,195,0x80,0));
+     centered("MUSICA MAIN WAV",300,2,GS_SETREG_RGBAQ(230,220,195,0x80,0));
      centered("O VOLTAR",390,2,GS_SETREG_RGBAQ(245,230,200,0x80,0));
    } else {
      centered("CREDITOS",155,4,GS_SETREG_RGBAQ(255,230,180,0x80,0));
