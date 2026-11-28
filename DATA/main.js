@@ -1,5 +1,5 @@
-// {"name":"Backrooms Menu","author":"Project-GPT","version":"1.1","icon":"","file":"DATA/main.js"}
-// Backrooms PS2 - AthenaEnv
+// {"name":"Backrooms Menu","author":"Project-GPT","version":"1.2","icon":"","file":"DATA/main.js"}
+// Backrooms PS2 - AthenaEnv | v1.2: polling original restaurado
 // Assets: DATA/menu_bg.bmp e DATA/Main.wav
 
 Screen.setParam(Screen.DEPTH_TEST_ENABLE, false);
@@ -176,4 +176,4 @@ os.setInterval(() => {
     }
 
     Screen.flip();
-}, 16);
+}, 0);
